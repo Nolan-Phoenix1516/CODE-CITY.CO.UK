@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn C++ - Code City</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0 auto;
+      max-width: 780px;
+      padding: 2rem 1.25rem 3.5rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #f0f9ff;
+      background: radial-gradient(circle at top, #00d9ff 0%, #0284c7 35%, #06132b 85%);
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 0.35rem;
+      font-size: 2.1rem;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.85), 0 0 24px rgba(0, 140, 255, 0.55);
+    }
+
+    h2 {
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+      color: #e0f2fe;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.35);
+      padding-bottom: 0.35rem;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background-color: rgba(6, 19, 43, 0.75);
+      color: #67e8f9;
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      border: 1px solid rgba(103, 232, 249, 0.25);
+    }
+
+    pre {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background-color: #050d1a;
+      color: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #22d3ee;
+      overflow-x: auto;
+      line-height: 1.5;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 0;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Learn C++</h1>
+  <h2>First, let's learn how to display text on the screen</h2>
+
+  <p>The first thing needed is <code>#include &lt;iostream&gt;</code>. Angle brackets around <code>&lt;iostream&gt;</code> bring in C++'s standard input/output tools so we can display text on the screen (and read input).</p>
+  <p>Next is <code>using namespace std;</code>. This lets you write standard names like <code>cout</code> and <code>endl</code> without typing <code>std::</code> in front of every one.</p>
+  <p>The next thing needed is <code>int main()</code>. <code>int</code> tells <code>main()</code> it will return a whole number, and <code>main()</code> is the special starting function where a C++ program begins running.</p>
+  <p>Next is <code>cout</code>. This is the output stream that displays text on the screen.</p>
+  <p>Next are <code>&lt;&lt;</code> and <code>&gt;&gt;</code>. <code>&lt;&lt;</code> sends data into an output stream (like <code>cout &lt;&lt; "Hello!";</code>), while <code>&gt;&gt;</code> reads input from a stream into a variable (like <code>cin &gt;&gt; x;</code>).</p>
+  <p>Next is <code>endl;</code>. This ends the line and moves to a new line (optional).</p>
+  <p>Last but not least is <code>return 0;</code>. This tells the program that it finished successfully.</p>
+
+  <p>Here is a demonstration of valid C++:</p>
+  <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "hello world from code city" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+<p>You can try this out in an online C++ compiler or code editor (such as <a href="https://www.onlinegdb.com/#">OnlineGDB</a>).</p>
+</body>
+</html>
