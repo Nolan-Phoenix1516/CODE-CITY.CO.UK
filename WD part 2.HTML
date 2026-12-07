@@ -91,3 +91,15 @@ end</p>
 <p>next you can give it color by doing <code>coler:(whatever color you want):</code><p>
 <br></br>
 <h2>now you know the basics of CSS try it here😊<h2>
+ <script>
+    const htmlCode = document.getElementById("html-code");
+    const runHtmlBtn = document.getElementById("run-html-btn");
+    const htmlOutput = document.getElementById("html-output-btn"):
+
+    runHtmlBtn.addEventListener("click", function () {
+      htmlOutput.srcdoc = htmlCode.value;
+    });
+
+    // Automatically shows the starter code when the page loads
+    htmlOutput.srcdoc = htmlCode.value;
+  </script>
