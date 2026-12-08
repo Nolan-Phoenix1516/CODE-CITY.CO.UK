@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    max-width: 780px;
+    padding: 2rem 1.25rem 3.5rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #f0f9ff;
+    background: radial-gradient(circle at top, #00d9ff 0%, #0284c7 35%, #06132b 85%);
+    min-height: 100vh;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+    font-size: 2.1rem;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.85),
+                 0 0 24px rgba(0, 140, 255, 0.55);
+}
+
+h2 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    color: #e0f2fe;
+    border-bottom: 1px solid rgba(125, 211, 252, 0.35);
+    padding-bottom: 0.35rem;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background-color: rgba(6, 19, 43, 0.75);
+    color: #67e8f9;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    border: 1px solid rgba(103, 232, 249, 0.25);
+}
+
+pre {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background-color: #050d1a;
+    color: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #22d3ee;
+    overflow-x: auto;
+    line-height: 1.5;
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+}
+
+pre code {
+    background: none;
+    border: none;
+    color: inherit;
+    padding: 0;
+    font-size: 0.92rem;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Learn Raylib</h1>
+
+<p>
+Raylib is a C/C++ library used to create 2D and 3D games and other graphical applications.
+</p>
+
+<h2>Making Shapes</h2>
+
+<p>
+The first thing needed in Raylib is <code>#include "raylib.h"</code>.
+This allows your program to use Raylib's functions and tools.
+</p>
+
+<p>
+Next is <code>int main()</code>. This tells the program where to start running.
+Unlike <code>int main()</code>, <code>int window</code> is just a variable that can store a number and does not create a window.
+</p>
+
+<p>
+After that you create a window using <code>InitWindow()</code>.
+For example:
+<code>InitWindow(800, 450, "My Game");</code>
+</p>
+
+<p>
+To draw a shape, use a drawing function such as
+<code>DrawRectangle()</code>,
+<code>DrawCircle()</code>,
+or
+<code>DrawLine()</code>.
+The name after <code>Draw</code> tells Raylib which shape to draw.
+You then provide measurements such as position, size, and colour.
+</p>
+
+<p>
+Finally, use <code>return 0;</code>.
+This tells the computer that the program finished successfully.
+</p>
+
+<p>Here is an example of valid Raylib code:</p>
+
+<pre><code>
+#include "raylib.h"
+
+int main()
+{
+    InitWindow(800, 450, "My First Raylib Program");
+
+    while (!WindowShouldClose())
+    {
+        BeginDrawing();
+
+        ClearBackground(RAYWHITE);
+        DrawRectangle(54, 76, 100, 100, BLUE);
+
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;
+}
+</code></pre>
+
+</body>
+</html>
