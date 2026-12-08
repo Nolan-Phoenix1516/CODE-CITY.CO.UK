@@ -30,7 +30,49 @@
   <button id="learn-wb-btn">LEARN WEB DESIGN</button>
   <button id="learn-c-btn">LEARN C</button>
   <button id="learn-P-btn">LEARN PYTHON</button>
-  
+  <button id="learn-ray-btn">LEARN RAYLIBC/C++</button>
+<style>
+.raylib-tree {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.top-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 120px;
+}
+
+.verticals {
+    display: flex;
+    justify-content: center;
+    gap: 158px;
+}
+
+.vline {
+    width: 2px;
+    height: 40px;
+    background: white;
+}
+
+.horizontal {
+    width: 160px;
+    height: 2px;
+    background: white;
+    margin: auto;
+}
+
+.centre-line {
+    width: 2px;
+    height: 40px;
+    background: white;
+    margin: auto;
+}
+
+#learn-ray-btn {
+    margin-top: 10px;
+}
+ </style> 
   <script>
     const LearnJSbtn = document.getElementById("Learn-JS-btn");
     LearnJSbtn.addEventListener("click", function () {
@@ -53,6 +95,10 @@
     learnPbtn.addEventListener("click", function () {
       window.location.href = "Python page.HTML";
     });
+   const learnraybtn = document.getElementById("learn-ray-btn")
+   learnraybtn.addEventListener("click"), function () {
+   window.location.href = "ray page.HTML";
+   }):
   </script>
 </body>
 </html>
