@@ -12,6 +12,7 @@
             color: #f0f9ff;
             background: radial-gradient(circle at top, #00d9ff 0%, #0284c7 35%, #06132b 85%);
             min-height: 100vh;
+            text-align: center;
         }
 
         h1 {
@@ -23,7 +24,6 @@
 
         .raylib-tree {
             margin-top: 20px;
-            text-align: center;
         }
 
         .top-buttons {
@@ -32,29 +32,16 @@
             gap: 120px;
         }
 
-        .branches {
-            display: flex;
-            justify-content: center;
-            gap: 164px;
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
         }
 
-        .vline {
-            width: 2px;
-            height: 40px;
-            background: white;
-        }
-
-        .horizontal-line {
-            width: 168px;
-            height: 2px;
-            background: white;
-            margin: auto;
-        }
-
-        .centre-line {
-            width: 2px;
-            height: 40px;
-            background: white;
+        .tree-svg {
+            width: 300px;
+            height: 120px;
+            display: block;
             margin: auto;
         }
 
@@ -74,91 +61,80 @@
          width="200"
          height="100">
 
-    <p>Learn to code at an advanced level with Code City (for free$$$)</p>
+    <p>Learn to code at an advanced level with Code City (for free $$$)</p>
 
     <p>At Code City there are 5 coding languages to learn.</p>
 
     <p>JavaScript, C, C++, Python or Web Design</p>
 
     <button id="Learn-JS-btn">LEARN JS</button>
-
     <button id="learn-wb-btn">LEARN WEB DESIGN</button>
-
     <button id="learn-P-btn">LEARN PYTHON</button>
 
     <div class="raylib-tree">
 
         <div class="top-buttons">
-
-            <button id="learn-cpp-btn">
-                LEARN C++
-            </button>
-
-            <button id="learn-c-btn">
-                LEARN C
-            </button>
-
+            <button id="learn-cpp-btn">LEARN C++</button>
+            <button id="learn-c-btn">LEARN C</button>
         </div>
 
-        <div class="branches">
-            <div class="vline"></div>
-            <div class="vline"></div>
-        </div>
+        <svg class="tree-svg" viewBox="0 0 300 120">
 
-        <div class="horizontal-line"></div>
+            <line x1="75" y1="20"
+                  x2="75" y2="60"
+                  stroke="white"
+                  stroke-width="3" />
 
-        <div class="centre-line"></div>
+            <line x1="225" y1="20"
+                  x2="225" y2="60"
+                  stroke="white"
+                  stroke-width="3" />
 
-        <button id="learn-ray-btn">
-            LEARN RAYLIB C/C++
-        </button>
+            <line x1="75" y1="60"
+                  x2="225" y2="60"
+                  stroke="white"
+                  stroke-width="3" />
+
+            <line x1="150" y1="60"
+                  x2="150" y2="110"
+                  stroke="white"
+                  stroke-width="3" />
+        </svg>
+
+        <button id="learn-ray-btn">LEARN RAYLIB</button>
 
     </div>
 
     <script>
+        document.getElementById("Learn-JS-btn")
+            .addEventListener("click", function () {
+                window.location.href = "JS PAGE.HTML";
+            });
 
-        const LearnJSbtn =
-            document.getElementById("Learn-JS-btn");
+        document.getElementById("learn-cpp-btn")
+            .addEventListener("click", function () {
+                window.location.href = "CPP page.HTML";
+            });
 
-        LearnJSbtn.addEventListener("click", function () {
-            window.location.href = "JS PAGE.HTML";
-        });
+        document.getElementById("learn-wb-btn")
+            .addEventListener("click", function () {
+                window.location.href = "WB page.HTML";
+            });
 
-        const learncppbtn =
-            document.getElementById("learn-cpp-btn");
+        document.getElementById("learn-c-btn")
+            .addEventListener("click", function () {
+                window.location.href = "C page.HTML";
+            });
 
-        learncppbtn.addEventListener("click", function () {
-            window.location.href = "CPP page.HTML.HTML";
-        });
+        document.getElementById("learn-P-btn")
+            .addEventListener("click", function () {
+                window.location.href = "Python page.HTML";
+            });
 
-        const learnwbbtn =
-            document.getElementById("learn-wb-btn");
-
-        learnwbbtn.addEventListener("click", function () {
-            window.location.href = "WB page.HTML.html";
-        });
-
-        const learncbtn =
-            document.getElementById("learn-c-btn");
-
-        learncbtn.addEventListener("click", function () {
-            window.location.href = "C page.HTML";
-        });
-
-        const learnPbtn =
-            document.getElementById("learn-P-btn");
-
-        learnPbtn.addEventListener("click", function () {
-            window.location.href = "Python page.HTML";
-        });
-
-        const learnraybtn =
-            document.getElementById("learn-ray-btn");
-
-        learnraybtn.addEventListener("click", function () {
-            window.location.href = "ray page.HTML";
-        });
-
+        document.getElementById("learn-ray-btn")
+            .addEventListener("click", function () {
+                window.location.href = "ray page.HTML";
+            });
     </script>
 
 </body>
