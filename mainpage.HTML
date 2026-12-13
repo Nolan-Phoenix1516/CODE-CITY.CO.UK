@@ -2,7 +2,30 @@
 <html>
 <head>
     <title>CODE CITY</title>
+<button id="extrasBtn">Extras ▼</button>
 
+<div class="dropdown-content" id="extrasMenu">
+    <a href="mearge.html">Dimension Creator</a>
+</div>
+
+<style>
+.dropdown-content {
+    display: none;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+</style>
+
+<script>
+const extrasBtn = document.getElementById("extrasBtn");
+const extrasMenu = document.getElementById("extrasMenu");
+
+extrasBtn.addEventListener("click", function() {
+    extrasMenu.classList.toggle("show");
+});
+</script>
     <style>
         body {
             margin: 0 auto;
