@@ -20,6 +20,7 @@ body {
 
 .toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
     margin-bottom: 16px;
@@ -38,21 +39,35 @@ iframe {
     border-radius: 8px;
 }
 
-button {
+button,
+.fallback-link {
     background: #22c55e;
     color: #07120a;
-    padding: 12px 25px;
+    padding: 12px 22px;
     border: none;
     border-radius: 8px;
-    font-size: 18px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    text-decoration: none;
 }
 
-button:hover {
+button:hover,
+.fallback-link:hover {
     background: #16a34a;
 }
 
-#status {
+.fallback-link {
+    background: #334155;
+    color: #f8fafc;
+}
+
+.fallback-link:hover {
+    background: #475569;
+}
+
+#runStatus,
+#syncStatus {
     color: #cbd5e1;
     font-size: 14px;
 }
@@ -65,45 +80,96 @@ button:hover {
 
 <div class="toolbar">
     <button type="button" id="runBtn">▶ Run Code</button>
-    <span id="status" role="status" aria-live="polite"></span>
+    <a
+        class="fallback-link"
+        href="https://onecompiler.com/raylib"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Open Full Editor
+    </a>
+    <span id="runStatus" role="status" aria-live="polite">Ready.</span>
+    <span id="syncStatus" role="status" aria-live="polite">Code sync: waiting for events</span>
 </div>
 
 <div class="editor-box">
     <iframe
         id="raylibEditor"
         title="Raylib code editor"
-        src="https://onecompiler.com/embed/raylib?theme=dark&hideRun=true&hideNew=true&hideTitle=true&hideLanguageSelection=true&listenToEvents=true&codeChangeEvent=true"
+        src="https://onecompiler.com/embed/raylib?theme=dark&hideNew=true&hideTitle=true&hideLanguageSelection=true&listenToEvents=true&codeChangeEvent=true"
         allow="clipboard-read; clipboard-write"
     ></iframe>
 </div>
 
 <script>
+const ONE_COMPILER_ORIGIN = "https://onecompiler.com";
 const editor = document.getElementById("raylibEditor");
 const runBtn = document.getElementById("runBtn");
-const statusEl = document.getElementById("status");
+const runStatusEl = document.getElementById("runStatus");
+const syncStatusEl = document.getElementById("syncStatus");
+
+let cityCode = null;
+let runAckTimer = null;
 
 function runCode() {
     if (!editor || !editor.contentWindow) {
-        statusEl.textContent = "Editor is not ready yet.";
+        runStatusEl.textContent = "Editor is not ready yet.";
         return;
     }
 
-    // Attempt OneCompiler postMessage trigger (if supported by the embed)
+    // Best-effort trigger; keep built-in Run visible until verified in your browser.
     editor.contentWindow.postMessage(
         { eventType: "triggerRun" },
-        "https://onecompiler.com"
+        ONE_COMPILER_ORIGIN
     );
 
-    statusEl.textContent = "Run signal sent. If nothing happens, enable the built-in Run button in the embed URL.";
+    runStatusEl.textContent = "Run signal sent — if nothing runs, click the embed's Run button.";
+
+    clearTimeout(runAckTimer);
+    runAckTimer = setTimeout(() => {
+        runStatusEl.textContent = "No run confirmation received from embed (use the embed's Run control).";
+    }, 2500);
+}
+
+function extractCodePayload(data) {
+    if (!data || typeof data !== "object") return null;
+
+    // Direct schema
+    if (data.language && Array.isArray(data.files)) {
+        return data;
+    }
+
+    // Common wrapped schemas
+    const nested = data.data || data.payload;
+    if (nested && nested.language && Array.isArray(nested.files)) {
+        return nested;
+    }
+
+    return null;
 }
 
 runBtn.addEventListener("click", runCode);
 
-// Optional: listen for messages sent back from OneCompiler
 window.addEventListener("message", (event) => {
-    if (event.origin !== "https://onecompiler.com") return;
-    if (event.data && event.data.type) {
-        statusEl.textContent = `Editor event: ${event.data.type}`;
+    if (event.origin !== ONE_COMPILER_ORIGIN) return;
+    if (event.source !== editor.contentWindow) return;
+
+    const data = event.data;
+    console.debug("[Code City] OneCompiler message:", data);
+
+    const payload = extractCodePayload(data);
+    if (payload) {
+        cityCode = payload;
+        syncStatusEl.textContent = `Code sync: captured (${payload.language}, ${payload.files.length} file(s))`;
+        return;
+    }
+
+    if (data && typeof data === "object") {
+        const eventName = data.eventType || data.type || data.event;
+        if (typeof eventName === "string" && /run|exec|compile|output/i.test(eventName)) {
+            clearTimeout(runAckTimer);
+            runStatusEl.textContent = `Embed event: ${eventName}`;
+        }
     }
 });
 </script>
