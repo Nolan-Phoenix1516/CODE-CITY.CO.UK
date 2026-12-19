@@ -1,15 +1,281 @@
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code City Online</title>
 
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyBbf-g09gEvvi81GWKUYQJLpvKkXfEhNWU",
-    authDomain: "code-city-online.firebaseapp.com",
-    projectId: "code-city-online",
-    storageBucket: "code-city-online.firebasestorage.app",
-    messagingSenderId: "169400843723",
-    appId: "1:169400843723:web:d6dfe91a70f192787bca4e"
-  };
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #eaf2ff;
+      margin: 0;
+      padding: 30px 15px;
+      color: #24324a;
+    }
+
+    .container {
+      background: white;
+      max-width: 420px;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    h1 {
+      color: #1672e8;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin: 12px 0;
+      border: 1px solid #aaa;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #1672e8;
+      color: white;
+      border: none;
+      padding: 13px;
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0954b5;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid orange;
+      outline-offset: 2px;
+    }
+
+    .secondary {
+      background: #edf3ff;
+      color: #0954b5;
+    }
+
+    .secondary:hover {
+      background: #d8e7ff;
+    }
+
+    #message {
+      margin-top: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🏙️ Code City Online</h1>
+
+    <div id="loginSection">
+
+      <h2 id="formTitle">Sign In</h2>
+
+      <form id="authForm">
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Email address"
+          aria-label="Email address"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          aria-label="Password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" id="submitButton">
+          Sign In
+        </button>
+
+      </form>
+
+      <button type="button" class="secondary" id="switchButton">
+        Create an Account
+      </button>
+
+    </div>
+
+    <div id="accountSection" class="hidden">
+
+      <h2>Welcome!</h2>
+
+      <p>You are signed in as:</p>
+
+      <p id="userEmail"></p>
+
+      <button type="button" id="logoutButton">
+        Sign Out
+      </button>
+
+    </div>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp }
+      from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBbf-g09gEvvi81GWKUYQJLpvKkXfEhNWU",
+      authDomain: "code-city-online.firebaseapp.com",
+      projectId: "code-city-online",
+      storageBucket: "code-city-online.firebasestorage.app",
+      messagingSenderId: "169400843723",
+      appId: "1:169400843723:web:d6dfe91a70f192787bca4e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const authForm = document.getElementById("authForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    const submitButton = document.getElementById("submitButton");
+    const switchButton = document.getElementById("switchButton");
+    const logoutButton = document.getElementById("logoutButton");
+
+    const loginSection = document.getElementById("loginSection");
+    const accountSection = document.getElementById("accountSection");
+
+    const message = document.getElementById("message");
+    const userEmail = document.getElementById("userEmail");
+
+    let creatingAccount = false;
+
+    // Switch between Sign In and Sign Up
+    switchButton.addEventListener("click", () => {
+      creatingAccount = !creatingAccount;
+
+      document.getElementById("formTitle").textContent =
+        creatingAccount ? "Create Account" : "Sign In";
+
+      submitButton.textContent =
+        creatingAccount ? "Create Account" : "Sign In";
+
+      switchButton.textContent =
+        creatingAccount
+          ? "Already have an account? Sign In"
+          : "Create an Account";
+
+      passwordInput.autocomplete =
+        creatingAccount ? "new-password" : "current-password";
+
+      message.textContent = "";
+    });
+
+    // Create account or sign in
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      submitButton.disabled = true;
+      message.textContent = "Please wait...";
+
+      try {
+        if (creatingAccount) {
+          await createUserWithEmailAndPassword(auth, email, password);
+          message.textContent = "Account created successfully!";
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          message.textContent = "Signed in successfully!";
+        }
+
+        passwordInput.value = "";
+      } catch (error) {
+        console.error("Authentication error:", error.code);
+
+        if (error.code === "auth/email-already-in-use") {
+          message.textContent = "This email already has an account.";
+        } else if (error.code === "auth/weak-password") {
+          message.textContent = "Please choose a stronger password.";
+        } else if (error.code === "auth/invalid-email") {
+          message.textContent = "Please enter a valid email address.";
+        } else {
+          message.textContent =
+            "Could not sign in or create the account. Please try again.";
+        }
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    // Sign out
+    logoutButton.addEventListener("click", async () => {
+      logoutButton.disabled = true;
+
+      try {
+        await signOut(auth);
+        message.textContent = "Signed out.";
+      } catch (error) {
+        console.error("Sign-out error:", error.code);
+        message.textContent = "Could not sign out. Please try again.";
+      } finally {
+        logoutButton.disabled = false;
+      }
+    });
+
+    // Keep UI in sync with auth state
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        userEmail.textContent = user.email ?? "";
+        loginSection.classList.add("hidden");
+        accountSection.classList.remove("hidden");
+      } else {
+        userEmail.textContent = "";
+        accountSection.classList.add("hidden");
+        loginSection.classList.remove("hidden");
+      }
+    });
+  </script>
+
+</body>
+</html>
