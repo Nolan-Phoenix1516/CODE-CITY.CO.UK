@@ -139,7 +139,7 @@
 
       <p id="userEmail"></p>
 
-      <button type="button" id="nextButton">
+      <button type="button" id="nextButton-btn">
         Next ➜
       </button>
 
@@ -183,7 +183,7 @@
 
     const submitButton = document.getElementById("submitButton");
     const switchButton = document.getElementById("switchButton");
-    const nextButton = document.getElementById("nextButton");
+    const nextButton = document.getElementById("nextButton-btn");
     const logoutButton = document.getElementById("logoutButton");
 
     const loginSection = document.getElementById("loginSection");
@@ -259,7 +259,7 @@
         message.textContent = "Please sign in first.";
         return;
       }
-      window.location.href = "app.html";
+      window.location.href = "cc-on.html";
     });
 
     // Sign out
