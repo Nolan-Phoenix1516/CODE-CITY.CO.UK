@@ -6,11 +6,23 @@
 <title>Code City Raylib Editor</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     background: #101827;
     color: white;
     font-family: Arial, sans-serif;
     padding: 20px;
+    margin: 0;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
 }
 
 .editor-box {
@@ -35,6 +47,15 @@ button {
     font-size: 18px;
     cursor: pointer;
 }
+
+button:hover {
+    background: #16a34a;
+}
+
+#status {
+    color: #cbd5e1;
+    font-size: 14px;
+}
 </style>
 </head>
 
@@ -42,26 +63,49 @@ button {
 
 <h1>🎮 Code City Raylib Editor</h1>
 
-<button onclick="runCode()">▶ Run Code</button>
-
-<br><br>
+<div class="toolbar">
+    <button type="button" id="runBtn">▶ Run Code</button>
+    <span id="status" role="status" aria-live="polite"></span>
+</div>
 
 <div class="editor-box">
     <iframe
         id="raylibEditor"
         title="Raylib code editor"
-        src="https://onecompiler.com/embed/raylib?theme=dark&hideRun=true&hideNew=true&hideTitle=true&hideLanguageSelection=true&listenToEvents=true">
-    </iframe>
+        src="https://onecompiler.com/embed/raylib?theme=dark&hideRun=true&hideNew=true&hideTitle=true&hideLanguageSelection=true&listenToEvents=true&codeChangeEvent=true"
+        allow="clipboard-read; clipboard-write"
+    ></iframe>
 </div>
 
 <script>
-function runCode() {
-    const editor = document.getElementById("raylibEditor");
+const editor = document.getElementById("raylibEditor");
+const runBtn = document.getElementById("runBtn");
+const statusEl = document.getElementById("status");
 
-    editor.contentWindow.postMessage({
-        eventType: "triggerRun"
-    }, "https://onecompiler.com");
+function runCode() {
+    if (!editor || !editor.contentWindow) {
+        statusEl.textContent = "Editor is not ready yet.";
+        return;
+    }
+
+    // Attempt OneCompiler postMessage trigger (if supported by the embed)
+    editor.contentWindow.postMessage(
+        { eventType: "triggerRun" },
+        "https://onecompiler.com"
+    );
+
+    statusEl.textContent = "Run signal sent. If nothing happens, enable the built-in Run button in the embed URL.";
 }
+
+runBtn.addEventListener("click", runCode);
+
+// Optional: listen for messages sent back from OneCompiler
+window.addEventListener("message", (event) => {
+    if (event.origin !== "https://onecompiler.com") return;
+    if (event.data && event.data.type) {
+        statusEl.textContent = `Editor event: ${event.data.type}`;
+    }
+});
 </script>
 
 </body>
