@@ -139,13 +139,13 @@
 
       <p id="userEmail"></p>
 
-<button type="button" id="nextButton">
-  Next ➜
-</button>
+      <button type="button" id="nextButton">
+        Next ➜
+      </button>
 
-<button type="button" id="logoutButton">
-  Sign Out
-</button>
+      <button type="button" class="secondary" id="logoutButton">
+        Sign Out
+      </button>
 
     </div>
 
@@ -183,6 +183,7 @@
 
     const submitButton = document.getElementById("submitButton");
     const switchButton = document.getElementById("switchButton");
+    const nextButton = document.getElementById("nextButton");
     const logoutButton = document.getElementById("logoutButton");
 
     const loginSection = document.getElementById("loginSection");
@@ -250,6 +251,15 @@
       } finally {
         submitButton.disabled = false;
       }
+    });
+
+    // Continue to next page/view
+    nextButton.addEventListener("click", () => {
+      if (!auth.currentUser) {
+        message.textContent = "Please sign in first.";
+        return;
+      }
+      window.location.href = "app.html";
     });
 
     // Sign out
