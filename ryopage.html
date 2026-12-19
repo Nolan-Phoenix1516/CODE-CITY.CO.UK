@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code City Raylib Editor</title>
+
+<style>
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.editor-box {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+iframe {
+    width: 100%;
+    height: 650px;
+    border: none;
+    border-radius: 8px;
+}
+
+button {
+    background: #22c55e;
+    color: #07120a;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Code City Raylib Editor</h1>
+
+<button onclick="runCode()">▶ Run Code</button>
+
+<br><br>
+
+<div class="editor-box">
+    <iframe
+        id="raylibEditor"
+        title="Raylib code editor"
+        src="https://onecompiler.com/embed/raylib?theme=dark&hideRun=true&hideNew=true&hideTitle=true&hideLanguageSelection=true&listenToEvents=true">
+    </iframe>
+</div>
+
+<script>
+function runCode() {
+    const editor = document.getElementById("raylibEditor");
+
+    editor.contentWindow.postMessage({
+        eventType: "triggerRun"
+    }, "https://onecompiler.com");
+}
+</script>
+
+</body>
+</html>
